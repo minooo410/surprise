@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 1st Birthday Farhan!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fff1eb 0%, #fce4ec 50%, #e8f5e9 100%);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 18px 45px rgba(139, 94, 60, 0.16);
+      padding: 28px 24px 24px;
+      text-align: center;
+      position: relative;
+      border: 3px solid #ffe4d6;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fff0e5;
+      color: #9c5a2b;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .slide {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .teddy-box {
+      width: 150px;
+      height: 150px;
+      margin: 8px auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at top, #fff8f2, #ffe5d0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 6px #fff, 0 10px 22px rgba(160, 100, 55, 0.14);
+    }
+
+    .teddy {
+      position: relative;
+      width: 90px;
+      height: 85px;
+      background: #c68652;
+      border-radius: 48% 48% 44% 44%;
+      animation: bounceTeddy 2.2s ease-in-out infinite;
+    }
+
+    @keyframes bounceTeddy {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .teddy::before,
+    .teddy::after {
+      content: "";
+      position: absolute;
+      top: -12px;
+      width: 30px;
+      height: 30px;
+      background: #c68652;
+      border-radius: 50%;
+      border: 6px solid #e7b589;
+      z-index: -1;
+    }
+
+    .teddy::before { left: -6px; }
+    .teddy::after { right: -6px; }
+
+    .eyes {
+      display: flex;
+      justify-content: space-between;
+      width: 44px;
+      margin: 28px auto 8px;
+    }
+
+    .eye {
+      width: 9px;
+      height: 9px;
+      background: #2c1e16;
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .eye::after {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 2px;
+      width: 3px;
+      height: 3px;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    .snout {
+      width: 34px;
+      height: 24px;
+      background: #f5d5b8;
+      border-radius: 50%;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .nose {
+      width: 11px;
+      height: 8px;
+      background: #3b2618;
+      border-radius: 50%;
+      margin: 0 auto;
+      transform: translateY(3px);
+    }
+
+    .smile {
+      width: 16px;
+      height: 8px;
+      border-bottom: 2.5px solid #3b2618;
+      border-radius: 0 0 12px 12px;
+      margin: 2px auto 0;
+    }
+
+    .cheeks {
+      position: absolute;
+      top: 42px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .cheek {
+      width: 12px;
+      height: 7px;
+      background: rgba(255, 125, 150, 0.45);
+      border-radius: 50%;
+    }
+
+    .bow {
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px 10px;
+      background: #ff85a1;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    h1, h2 {
+      color: #5c3a21;
+      margin-bottom: 10px;
+      font-size: 1.55rem;
+    }
+
+    p {
+      color: #6e5544;
+      line-height: 1.65;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 16px 0 18px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e5d2c5;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: #d48253;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    button.nav-btn {
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    button.nav-btn:active {
+      transform: scale(0.97);
+    }
+
+    #prevBtn {
+      background: #f5ebe4;
+      color: #6e472b;
+    }
+
+    #nextBtn {
+      background: #d48253;
+      color: #ffffff;
+    }
+
+    #nextBtn:hover {
+      background: #c06f40;
+    }
+
+    #prevBtn:hover {
+      background: #ebd8cb;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge" id="slideCounter">Slide 1 of 5</div>
+
+    <!-- Slide 1 -->
+    <div class="slide active">
+      <div class="teddy-box">
+        <div class="teddy">
+          <div class="eyes"><span class="eye"></span><span class="eye"></span></div>
+          <div class="cheeks"><span class="cheek"></span><span class="cheek"></span></div>
+          <div class="snout"><div class="nose"></div><div class="smile"></div></div>
+          <div class="bow">1 Year!</div>
+        </div>
+      </div>
+      <h1>Happy 1st Birthday, Farhan!</h1>
+      <p>Little Teddy Bear aaya hai hamare pyare se Farhan ko pehli saalgirah ki dher saari khushiyan dene!</p>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+      <div class="teddy-box">
+        <div class="teddy">
+          <div class="eyes"><span class="eye"></span><span class="eye"></span></div>
+          <div class="cheeks"><span class="cheek"></span><span class="cheek"></span></div>
+          <div class="snout"><div class="nose"></div><div class="smile"></div></div>
+          <div class="bow">Cutie Pie</div>
+        </div>
+      </div>
+      <h2>365 Din Ki Muskurahat</h2>
+      <p>Ek chhota sa safar, hazaron pyari yaadein aur har din ghar ko roshan karne wali aapki meethi si hansi.</p>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+      <div class="teddy-box">
+        <div class="teddy">
+          <div class="eyes"><span class="eye"></span><span class="eye"></span></div>
+          <div class="cheeks"><span class="cheek"></span><span class="cheek"></span></div>
+          <div class="snout"><div class="nose"></div><div class="smile"></div></div>
+          <div class="bow">Sweet Hugs</div>
+        </div>
+      </div>
+      <h2>Naram Hugs &amp; Fun</h2>
+      <p>Jahan chhote chhote qadam aur pyari shararatein shuru hoti hain, wahan teddy bear hugs hamesha saath hain.</p>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide">
+      <div class="teddy-box">
+        <div class="teddy">
+          <div class="eyes"><span class="eye"></span><span class="eye"></span></div>
+          <div class="cheeks"><span class="cheek"></span><span class="cheek"></span></div>
+          <div class="snout"><div class="nose"></div><div class="smile"></div></div>
+          <div class="bow">Big Wishes</div>
+        </div>
+      </div>
+      <h2>Sehat Aur Khushiyan</h2>
+      <p>Allah Farhan ko hamesha sehatmand, mehfooz aur khush rakhe — har naya din naye khwab aur pyar laaye.</p>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide">
+      <div class="teddy-box">
+        <div class="teddy">
+          <div class="eyes"><span class="eye"></span><span class="eye"></span></div>
+          <div class="cheeks"><span class="cheek"></span><span class="cheek"></span></div>
+          <div class="snout"><div class="nose"></div><div class="smile"></div></div>
+          <div class="bow">Happy B'Day!</div>
+        </div>
+      </div>
+      <h2>Lots of Love, Farhan!</h2>
+      <p>Aaj ka din sirf aapka hai — cake, balloons aur sab ki duaaon ke saath bohot bohot Mubarak ho!</p>
+    </div>
+
+    <div class="dots" id="dotsContainer"></div>
+
+    <div class="controls">
+      <button class="nav-btn" id="prevBtn" type="button">Pichli Slide</button>
+      <button class="nav-btn" id="nextBtn" type="button">Agli Slide</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    const counter = document.getElementById("slideCounter");
+    const dotsContainer = document.getElementById("dotsContainer");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    let currentIndex = 0;
+
+    slides.forEach((_, idx) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "dot" + (idx === 0 ? " active" : "");
+      dot.setAttribute("aria-label", `Slide ${idx + 1}`);
+      dot.addEventListener("click", () => goToSlide(idx));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll(".dot");
+
+    function goToSlide(index) {
+      slides[currentIndex].classList.remove("active");
+      dots[currentIndex].classList.remove("active");
+
+      currentIndex = (index + slides.length) % slides.length;
+
+      slides[currentIndex].classList.add("active");
+      dots[currentIndex].classList.add("active");
+      counter.textContent = `Slide ${currentIndex + 1} of ${slides.length}`;
+    }
+
+    prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1));
+    nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1));
+  </script>
+</body>
+</html>
